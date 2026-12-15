@@ -1,0 +1,74 @@
+{
+    "name": "milpa/request-scope",
+    "description": "Opt-in per-request and per-job state isolation, PSR-11 scoped container, immutable tenant identity, and guaranteed finally reset for persistent PHP workers.",
+    "keywords": [
+        "php",
+        "milpa",
+        "framework",
+        "request-scope",
+        "persistent-worker",
+        "frankenphp",
+        "roadrunner",
+        "psr-11",
+        "psr-15",
+        "capability"
+    ],
+    "type": "milpa-capability",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/getmilpa/request-scope",
+    "authors": [
+        {
+            "name": "Rodrigo Vicente - TeamX Agency",
+            "homepage": "https://x.com/rodrigoteamx"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "psr/container": "^2.0",
+        "psr/http-message": "^1.1 || ^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "milpa/core": ">=0.15 <1.0",
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Milpa\\RequestScope\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Milpa\\RequestScope\\Tests\\": "tests/",
+            "Milpa\\Docs\\": "vendor/milpa/core/tools/gen-docs/"
+        }
+    },
+    "extra": {
+        "milpa": {
+            "capability": {
+                "id": "request-scope",
+                "title": "Per-request and per-job state isolation, PSR-11 scoped services, immutable identity, and guaranteed finally reset for persistent workers",
+                "unlocks": [
+                    "Milpa\\RequestScope\\ScopeManager",
+                    "Milpa\\RequestScope\\RequestScope",
+                    "Milpa\\RequestScope\\RequestScopeMiddleware",
+                    "Milpa\\RequestScope\\ResettableInterface",
+                    "Milpa\\RequestScope\\ScopeIdentity",
+                    "Milpa\\RequestScope\\CurrentScope"
+                ],
+                "provides": [
+                    "runtime.request-scope"
+                ],
+                "briefing": "Composer library milpa/request-scope is installed and autoloaded (do NOT add to plugin requires; zero runtime overhead when disabled). Hold one Milpa\\RequestScope\\ScopeManager per persistent worker, register mutable collaborators via registerResettable(ResettableInterface), scoped factories via registerFactory($id, fn(RequestScope $s): object => ...), and cleanup hooks via registerResetHook($name, $fn). Execute each HTTP request through RequestScopeMiddleware (PSR-15) or each job through $manager->run(fn(RequestScope $scope) => ..., $identity). Read active scope via $request->getAttribute(RequestScope::class) or CurrentScope::current(); teardown runs in finally even on uncaught exceptions, closes the scope fail-closed (ScopeClosedException), and aggregates reset failures (ScopeResetException) so zero tenant or credential state leaks across executions on the same PID.",
+                "contracts": {
+                    "runtime.request-scope": "Milpa\\RequestScope\\ScopeManager"
+                }
+            }
+        }
+    }
+}
