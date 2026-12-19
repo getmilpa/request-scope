@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.0](https://github.com/getmilpa/request-scope/compare/v0.1.2...v0.1.0) (2026-12-19)
+
+
+### Features
+
+* initial implementation of milpa/request-scope (9b) ([0746cd2](https://github.com/getmilpa/request-scope/commit/0746cd2fc6a17e411797d9495e2f21b88c44c2a3))
+
+
+### Bug Fixes
+
+* cite greenhouse decisions/0649 graduation contract ([81fd7e2](https://github.com/getmilpa/request-scope/commit/81fd7e2a346449f4ce0cf83827e52a2911de2128))
+
+
+### Miscellaneous Chores
+
+* **release:** prepare initial v0.1.0 release ([f91692f](https://github.com/getmilpa/request-scope/commit/f91692f030c64875645a86746828a9d1ae201de8))
+
 ## [0.1.2](https://github.com/getmilpa/request-scope/compare/v0.1.1...v0.1.2) (2026-12-19)
 
 ### Bug Fixes
