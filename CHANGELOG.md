@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/getmilpa/request-scope/compare/v0.1.3...v0.1.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* avoid null offsets when looking up an inactive scope ([#13](https://github.com/getmilpa/request-scope/issues/13)) ([263dcd9](https://github.com/getmilpa/request-scope/commit/263dcd90514bfec9c1643bf0df9f60e296f059d5))
+
 ## [0.1.3](https://github.com/getmilpa/request-scope/compare/v0.1.2...v0.1.3) (2026-12-26)
 
 
