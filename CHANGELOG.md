@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/getmilpa/request-scope/compare/v0.1.2...v0.1.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* isolate request scope stacks by coroutine and fiber ([#11](https://github.com/getmilpa/request-scope/issues/11)) ([58f624a](https://github.com/getmilpa/request-scope/commit/58f624ad360aa77d16fdcfd35d25a7e906f7a0c6))
+
 ## [0.1.2](https://github.com/getmilpa/request-scope/compare/v0.1.1...v0.1.2) (2026-12-19)
 
 ### Bug Fixes
