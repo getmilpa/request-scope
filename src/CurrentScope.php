@@ -71,7 +71,7 @@ final class CurrentScope
     {
         $stack = self::$stacks[self::contextKey()] ?? [];
 
-        return $stack[array_key_last($stack)] ?? null;
+        return $stack === [] ? null : $stack[array_key_last($stack)];
     }
 
     /**
