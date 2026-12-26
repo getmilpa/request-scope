@@ -75,6 +75,16 @@ $result = $scopes->run(
 );
 ```
 
+### Concurrent requests
+
+Start a separate `ScopeManager::run()` for each concurrent request. A positive
+Swoole coroutine ID selects its stack. Outside an active coroutine, each
+PHP Fiber has its own stack and synchronous code uses the main stack.
+Nested calls restore the previous scope even after exceptions.
+
+Register per-request state through `registerFactory()`. A worker-wide mutable
+singleton remains shared, even when its reset hook runs after each request.
+
 ## Public API
 
 | Class or Interface | Role |
@@ -83,7 +93,7 @@ $result = $scopes->run(
 | `Milpa\RequestScope\ScopeIdentity` | Immutable tenant, actor, scopes, and scalar claims projection |
 | `Milpa\RequestScope\RequestScope` | Isolated PSR-11 container, identity holder, and attributes bag per execution |
 | `Milpa\RequestScope\ScopeManager` | Worker-lived lifecycle coordinator with error-isolated `finally` teardown |
-| `Milpa\RequestScope\CurrentScope` | Scoped process-local stack (`current()`, `find()`, `identity()`, `depth()`) |
+| `Milpa\RequestScope\CurrentScope` | Stack for the current coroutine, Fiber or main execution (`current()`, `find()`, `identity()`, `depth()`) |
 | `Milpa\RequestScope\RequestScopeMiddleware` | Opt-in PSR-15 middleware exposing `RequestScope` on the request |
 | `Milpa\RequestScope\ScopeResetException` | Aggregate error carrying every collaborator failure during teardown |
 | `Milpa\RequestScope\ScopeClosedException` | Fail-closed error on post-teardown access to a closed `RequestScope` |
